@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "on-surface": "#0a1842",
+                "inverse-on-surface": "#eff0ff",
+                "on-secondary-fixed": "#0a1842",
+                "surface-container-high": "#e4e7ff",
+                "on-secondary-fixed-variant": "#384570",
+                "surface": "#faf8ff",
+                "outline-variant": "#bcc9cb",
+                "secondary-container": "#becafe",
+                "surface-container-lowest": "#ffffff",
+                "primary-fixed": "#93f1ff",
+                "surface-container-highest": "#dce1ff",
+                "error": "#ba1a1a",
+                "error-container": "#ffdad6",
+                "on-tertiary-fixed": "#301400",
+                "on-primary-fixed-variant": "#004f57",
+                "background": "#faf8ff",
+                "inverse-primary": "#69d6e5",
+                "primary": "#006973",
+                "tertiary-fixed": "#ffdcc6",
+                "tertiary-container": "#f09a5c",
+                "inverse-surface": "#16234d",
+                "primary-container": "#4dbdcc",
+                "surface-container": "#ebedff",
+                "on-background": "#0a1842",
+                "surface-dim": "#d1d8ff",
+                "on-error-container": "#93000a",
+                "surface-bright": "#faf8ff",
+                "on-secondary-container": "#485481",
+                "surface-container-low": "#f3f2ff",
+                "on-primary-container": "#004951",
+                "secondary-fixed-dim": "#b8c4f8",
+                "on-tertiary-fixed-variant": "#723600",
+                "on-primary": "#ffffff",
+                "on-error": "#ffffff",
+                "primary-fixed-dim": "#69d6e5",
+                "on-secondary": "#ffffff",
+                "on-primary-fixed": "#001f23",
+                "secondary": "#505c8a",
+                "tertiary-fixed-dim": "#ffb785",
+                "on-tertiary": "#ffffff",
+                "on-tertiary-container": "#6a3200",
+                "surface-variant": "#dce1ff",
+                "surface-tint": "#006973",
+                "outline": "#6d797b",
+                "tertiary": "#904d14",
+                "secondary-fixed": "#dce1ff",
+                "on-surface-variant": "#3d494b"
+              },
+              fontFamily: {
+                "headline": ["Space Grotesk"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .blueprint-bg {
+            background-image: radial-gradient(rgba(77, 189, 204, 0.1) 1px, transparent 1px);
+            background-size: 32px 32px;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-100">
+<div class="flex justify-between items-center px-8 h-16 w-full max-w-screen-2xl mx-auto">
+<div class="text-2xl font-bold text-[#16234d] font-headline tracking-tight">Precision3D</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-[#4dbdcc] font-bold border-b-2 border-[#4dbdcc] font-headline tracking-tight" href="#">Inicio</a>
+<a class="text-slate-600 hover:text-[#4dbdcc] font-headline tracking-tight transition-colors" href="#">Tienda</a>
+<a class="text-slate-600 hover:text-[#4dbdcc] font-headline tracking-tight transition-colors" href="#">Servicios</a>
+<a class="text-slate-600 hover:text-[#4dbdcc] font-headline tracking-tight transition-colors" href="#">Recursos</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-[#4dbdcc] text-white px-5 py-2 rounded-full font-headline font-bold text-sm hover:opacity-90 transition-opacity">COTIZA AHORA</button>
+<div class="flex items-center gap-2 text-slate-600">
+<span class="material-symbols-outlined cursor-pointer hover:text-[#4dbdcc]">favorite</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-[#4dbdcc]">person</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-[#4dbdcc]">shopping_cart</span>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="pt-16 min-h-screen">
+<!-- Section 1: Hero Carousel -->
+<section class="relative h-[85vh] w-full overflow-hidden bg-black">
+<div class="absolute inset-0">
+<img alt="3D Printing Action" class="w-full h-full object-cover opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2HxACAEofBmkqBzuetu5K7TyokwRVKGSCtxkIhXZNvzMEhqtJRXB3vNpdTnXR9y-UNooCZ3VpS1LnhoMwoY7pk6YtGByctaianAtsBwndPt64skWpIvjVBKwUCh5zcD2ilPnx0XkrZu3cf6n2TZ3N6ZsleYHJ0hOOtgEVyvQ7jv6FTS6UIfFmr61ukT3h8wlTIJbG0PtfLkvXURWNL4pzLI-stc1rfwPiql4DNjrhqoNcB5To8Et3PD_Nt-jqBv4d3Kns-FjA4ek"/>
+<div class="absolute inset-0 bg-gradient-to-r from-[#16234d]/80 via-[#16234d]/40 to-transparent"></div>
+</div>
+<div class="relative h-full max-w-7xl mx-auto px-8 flex flex-col justify-center items-start">
+<div class="max-w-2xl">
+<h1 class="text-5xl md:text-7xl font-headline font-bold text-white mb-6 leading-tight">Impresión 3D</h1>
+<p class="text-lg md:text-xl text-slate-200 mb-10 leading-relaxed">
+                        Optimiza tu producción con nuestro servicio especializado de impresión 3D bajo demanda. Ofrecemos soluciones para piezas industriales, repuestos, prototipos y tirajes cortos, garantizando resultados eficientes y rentables.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<button class="bg-[#4dbdcc] hover:bg-cyan-500 text-white px-8 py-4 rounded-full font-headline font-bold tracking-wide transition-all active:scale-95 shadow-lg">CONOCE MÁS</button>
+<button class="border-2 border-white/50 hover:border-white text-white px-8 py-4 rounded-full font-headline font-bold tracking-wide transition-all bg-white/10 backdrop-blur-sm active:scale-95">COTIZA AL INSTANTE</button>
+</div>
+</div>
+</div>
+<button class="absolute left-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md flex items-center justify-center text-white transition-all">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="absolute right-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md flex items-center justify-center text-white transition-all">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+<div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3">
+<div class="w-3 h-3 rounded-full bg-white"></div>
+<div class="w-3 h-3 rounded-full bg-white/30"></div>
+<div class="w-3 h-3 rounded-full bg-white/30"></div>
+<div class="w-3 h-3 rounded-full bg-white/30"></div>
+</div>
+</section>
+
+<!-- Stats Banner -->
+<section class="bg-white py-12">
+<div class="max-w-7xl mx-auto px-8">
+<div class="bg-[#16234d] rounded-3xl p-8 md:p-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+<div>
+<div class="text-4xl md:text-5xl font-headline font-bold text-[#4dbdcc] mb-2">500+</div>
+<div class="text-slate-400 text-sm">Proyectos Completados</div>
+</div>
+<div>
+<div class="text-4xl md:text-5xl font-headline font-bold text-[#4dbdcc] mb-2">150+</div>
+<div class="text-slate-400 text-sm">Clientes Satisfechos</div>
+</div>
+<div>
+<div class="text-4xl md:text-5xl font-headline font-bold text-[#4dbdcc] mb-2">15+</div>
+<div class="text-slate-400 text-sm">Materiales Disponibles</div>
+</div>
+<div>
+<div class="text-4xl md:text-5xl font-headline font-bold text-[#4dbdcc] mb-2">48h</div>
+<div class="text-slate-400 text-sm">Tiempo de Entrega</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Section 2: Configurator (Instant Quote) -->
+<section class="bg-[#16234d] py-24 text-white">
+<div class="max-w-7xl mx-auto px-8">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+<div>
+<h2 class="text-4xl font-headline font-bold mb-6 text-[#4dbdcc]">Cotiza tu impresión 3D industrial al instante</h2>
+<p class="text-slate-300 mb-10 text-lg">Carga tu archivo 3D o descríbenos tu necesidad y obtén el precio al instante. Nuestro sistema calcula materiales, tiempos y costos para que avances sin perder tiempo.</p>
+<div class="space-y-6 mb-12">
+<div class="flex items-center gap-4 text-slate-300">
+<span class="material-symbols-outlined text-[#4dbdcc]">speed</span>
+<span>Precio inmediato para servicios de impresión 3D</span>
+</div>
+<div class="flex items-center gap-4 text-slate-300">
+<span class="material-symbols-outlined text-[#4dbdcc]">inventory_2</span>
+<span>Impresión 3D industrial con materiales técnicos</span>
+</div>
+<div class="flex items-center gap-4 text-slate-300">
+<span class="material-symbols-outlined text-[#4dbdcc]">precision_manufacturing</span>
+<span>Modelado y escaneo 3D para piezas únicas o difíciles de conseguir</span>
+</div>
+<div class="flex items-center gap-4 text-slate-300">
+<span class="material-symbols-outlined text-[#4dbdcc]">local_shipping</span>
+<span>Producción en Bogotá · Envíos a todo Colombia</span>
+</div>
+</div>
+<div class="relative rounded-2xl overflow-hidden bg-slate-800/50 p-4 border border-slate-700">
+<div class="aspect-video bg-slate-900 flex items-center justify-center rounded-xl overflow-hidden group border border-dashed border-[#4dbdcc]/30">
+<div class="absolute inset-0 bg-blue-500/5 mix-blend-overlay"></div>
+<div class="text-center p-8">
+<span class="material-symbols-outlined text-5xl text-[#4dbdcc] mb-4">cloud_upload</span>
+<h3 class="text-xl font-headline font-bold mb-2">Drag &amp; Drop Model</h3>
+<p class="text-slate-400 text-sm mb-6">Supports STL, OBJ, and STEP files up to 100MB</p>
+<button class="bg-[#4dbdcc] text-white px-8 py-3 rounded-lg font-headline font-bold text-sm tracking-wide shadow-lg active:scale-95 transition-all">UPLOAD NOW</button>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-slate-800/40 backdrop-blur-sm rounded-2xl p-8 border border-white/10">
+<div class="flex items-center gap-2 mb-8 text-[#4dbdcc] text-xs font-bold uppercase tracking-widest">
+<span class="material-symbols-outlined text-sm">bolt</span>
+                            Cotización automática · Sin compromiso
+                        </div>
+<h3 class="text-2xl font-headline font-bold mb-8">Cotiza tu proyecto:</h3>
+<div class="space-y-8">
+<div>
+<label class="block text-xs font-bold text-slate-400 uppercase tracking-widest mb-4">Select Material</label>
+<div class="grid grid-cols-1 gap-3">
+<button class="flex items-center justify-between p-4 rounded-xl bg-[#4dbdcc]/10 border border-[#4dbdcc] text-left transition-all">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-[#4dbdcc]"></div>
+<div>
+<div class="font-bold text-sm">Industrial PLA</div>
+<div class="text-[10px] text-slate-400">Rapid prototyping, high detail</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-[#4dbdcc]">check_circle</span>
+</button>
+<button class="flex items-center justify-between p-4 rounded-xl hover:bg-white/5 border border-white/10 text-left transition-all">
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-orange-400"></div>
+<div>
+<div class="font-bold text-sm text-slate-200">Tough Resin</div>
+<div class="text-[10px] text-slate-400">Smooth finish, high precision</div>
+</div>
+</div>
+</button>
+</div>
+</div>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between items-center mb-4">
+<label class="text-xs font-bold text-slate-400 uppercase tracking-widest">Layer Height</label>
+<span class="text-xs font-mono font-bold text-[#4dbdcc]">0.12mm</span>
+</div>
+<input class="w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-[#4dbdcc]" type="range"/>
+</div>
+<div>
+<div class="flex justify-between items-center mb-4">
+<label class="text-xs font-bold text-slate-400 uppercase tracking-widest">Infill Density</label>
+<span class="text-xs font-mono font-bold text-[#4dbdcc]">40%</span>
+</div>
+<input class="w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-[#4dbdcc]" type="range"/>
+</div>
+</div>
+<div class="pt-8 border-t border-white/10">
+<div class="flex justify-between items-end mb-8">
+<div>
+<div class="text-xs text-slate-400 uppercase font-bold tracking-tight mb-1">Est. Production Cost</div>
+<div class="text-4xl font-headline font-bold text-white">$42.50</div>
+</div>
+<div class="text-right">
+<div class="text-xs text-slate-400 uppercase font-bold tracking-tight">Shipping</div>
+<div class="text-sm font-bold text-[#4dbdcc]">FREE</div>
+</div>
+</div>
+<button class="w-full bg-[#4dbdcc] hover:bg-cyan-500 text-[#16234d] py-5 rounded-xl font-headline font-bold text-md tracking-wider shadow-xl active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">shopping_cart_checkout</span>
+                                    ADD TO CART
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- New Section: Shop Technical Overview -->
+<section class="bg-white py-24 overflow-hidden">
+<div class="max-w-7xl mx-auto px-8">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="relative">
+<div class="absolute -top-12 -left-12 w-64 h-64 bg-[#4dbdcc]/5 rounded-full blur-3xl"></div>
+<video autoplay loop muted playsinline class="relative z-10 w-full h-auto drop-shadow-2xl rounded-2xl">
+    <source src="Sin título (1920 x 1920 px).mp4" type="video/mp4">
+</video>
+<div class="absolute -bottom-8 -right-8 w-48 h-48 bg-[#16234d]/5 rounded-full blur-2xl"></div>
+</div>
+<div class="flex flex-col items-start">
+<div class="mb-4 inline-block px-4 py-1.5 bg-[#4dbdcc]/10 text-[#006973] rounded-full text-xs font-bold uppercase tracking-widest font-headline">
+                            Catálogo Técnico Especializado
+                        </div>
+<h2 class="text-4xl md:text-5xl font-headline font-bold text-[#16234d] mb-6 leading-tight">Explora nuestra tienda técnica</h2>
+<p class="text-slate-600 text-lg mb-8 leading-relaxed">
+                            Desde boquillas de alta precisión hasta placas de control industriales, en Precision3D encuentras todo lo que tu impresora necesita. Contamos con un inventario especializado de repuestos, insumos electrónicos y recursos técnicos diseñados para mantener tu producción al máximo rendimiento.
+                        </p>
+<div class="grid grid-cols-2 gap-6 mb-10 w-full">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-[#4dbdcc]">settings_suggest</span>
+<div>
+<div class="font-bold text-[#16234d] text-sm font-headline">Partes Mecánicas</div>
+<div class="text-xs text-slate-500">Correas, poleas y extrusores</div>
+</div>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-[#4dbdcc]">memory</span>
+<div>
+<div class="font-bold text-[#16234d] text-sm font-headline">Electrónica</div>
+<div class="text-xs text-slate-500">Drivers y placas de control</div>
+</div>
+</div>
+</div>
+<button class="bg-[#4dbdcc] hover:bg-cyan-500 text-white px-10 py-4 rounded-xl font-headline font-bold tracking-wide shadow-lg shadow-[#4dbdcc]/20 transition-all active:scale-95 group flex items-center gap-2">
+                            VER CATÁLOGO COMPLETO
+                            <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Shop (Refactored) -->
+<section class="bg-white py-24">
+<div class="max-w-7xl mx-auto px-8">
+<!-- Shop Header -->
+<div class="mb-12">
+<div class="flex items-center gap-2 text-slate-400 text-xs font-bold uppercase tracking-widest mb-4">
+<span>Precision3D</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-[#16234d]">Tienda</span>
+</div>
+<h2 class="text-5xl font-headline font-bold text-[#16234d] mb-4">Tienda</h2>
+<p class="text-slate-500 max-w-2xl text-lg border-l-4 border-[#4dbdcc] pl-6">
+                        Insumos industriales y electrónicos especializados. Repuestos de alta precisión para maximizar tu productividad.
+                    </p>
+</div>
+<!-- Search & Filters -->
+<div class="bg-[#f8fafc] p-2 rounded-2xl flex flex-col md:flex-row gap-2 mb-16 border border-slate-100">
+<div class="flex-grow relative">
+<input class="w-full px-6 py-4 rounded-xl border-none bg-white text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-[#4dbdcc]/20 shadow-sm" placeholder="¿Qué producto deseas?" type="text"/>
+<span class="material-symbols-outlined absolute right-6 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+</div>
+<div class="flex gap-2">
+<button class="px-8 py-4 bg-[#4dbdcc] text-[#16234d] rounded-xl font-headline font-bold flex items-center gap-3 hover:bg-cyan-400 transition-colors">
+                            Categorías 
+                            <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+<button class="px-8 py-4 bg-[#16234d] text-white rounded-xl font-headline font-bold hover:bg-slate-800 transition-colors">
+                            Todos los productos
+                        </button>
+</div>
+</div>
+<!-- Recommended Section Label -->
+<div class="mb-8 flex justify-between items-end">
+<h3 class="text-2xl font-headline font-bold text-[#16234d]">Recomendados</h3>
+<button class="text-[#4dbdcc] font-bold text-sm flex items-center gap-1 hover:underline">
+                        Ver categoría <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<!-- Product Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+<!-- Product Card 1 -->
+<div class="group bg-white rounded-2xl border border-slate-100 p-4 hover:shadow-xl transition-all duration-300">
+<div class="aspect-square bg-[#f8fafc] rounded-xl mb-6 overflow-hidden flex items-center justify-center">
+<img alt="Brass Nozzles" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCv6qUeKRAWyUPKx37FHVJ8tCHq_w8lh-X_ZEjND-ZxMxbK4DA692DQNBJabIrH_6kJBIT1Img9N_uy81IIz5jCsHWTFxIAaYgHpK4YUmJDzSA2RbWb1NSs4vkeX36Zjo3Sv76vPggHibq_ymXQxnhp3BzYN04wHDUewiNjc5rc1b47_yuD5AbrNZeaDV7LuN7MbZ4EOuzdfLtiwiUJC50wU_C3W4ZLrXZvK5vqSfevotO9Nk_wWX31bXseCGX1vrODwakWaa7Xl9I"/>
+</div>
+<div class="space-y-1 mb-6">
+<span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Repuestos para impresoras 3D</span>
+<h4 class="font-headline font-bold text-[#16234d] leading-tight h-10 overflow-hidden">Boquillas de latón de 0.4 mm MK8</h4>
+<div class="flex items-center gap-1 mt-2">
+<span class="text-lg font-bold text-[#16234d]">$ 4.000</span>
+<span class="text-[10px] text-slate-400">IVA incluido</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<button class="w-full py-3 bg-[#16234d] text-white rounded-lg font-headline font-bold text-xs uppercase tracking-widest hover:bg-[#4dbdcc] hover:text-[#16234d] transition-all">Añadir al carrito</button>
+<button class="flex items-center justify-center gap-2 text-slate-400 hover:text-red-500 text-xs font-bold transition-colors">
+<span class="material-symbols-outlined text-sm">favorite</span> Me gusta
+                            </button>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="group bg-white rounded-2xl border border-slate-100 p-4 hover:shadow-xl transition-all duration-300">
+<div class="aspect-square bg-[#f8fafc] rounded-xl mb-6 overflow-hidden flex items-center justify-center">
+<img alt="Extruder" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnrn9qvlTW8MyN6vi8vbNg3rj4Q4k7sOZKCGNQ0Y0B-DN-r0IpRGbb9bjrvYt6Mjnwpc0CA-S8YatrLMu6cwFcsPdLva8k_oO_I81XvTSk7wNwmmjxLYP68yQyvKdivwMQyuYRz7Ewb_l4h4mjAouQjVvsyaFSeKwwVrXKUnSUZzlKH3cthgaKOgltReFrlMmIreXnvuv4-Z1XnpHCTYAVQRFMb-j-N5CaUHwekTm_e498rQJiwaupUsuwt9lDNa7TvDETHw3efd0"/>
+</div>
+<div class="space-y-1 mb-6">
+<span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Sistemas de Tracción</span>
+<h4 class="font-headline font-bold text-[#16234d] leading-tight h-10 overflow-hidden">Direct Drive Extruder V3 Kit</h4>
+<div class="flex items-center gap-1 mt-2">
+<span class="text-lg font-bold text-[#16234d]">$ 84.000</span>
+<span class="text-[10px] text-slate-400">IVA incluido</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<button class="w-full py-3 bg-[#16234d] text-white rounded-lg font-headline font-bold text-xs uppercase tracking-widest hover:bg-[#4dbdcc] hover:text-[#16234d] transition-all">Añadir al carrito</button>
+<button class="flex items-center justify-center gap-2 text-slate-400 hover:text-red-500 text-xs font-bold transition-colors">
+<span class="material-symbols-outlined text-sm">favorite</span> Me gusta
+                            </button>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="group bg-white rounded-2xl border border-slate-100 p-4 hover:shadow-xl transition-all duration-300">
+<div class="aspect-square bg-[#f8fafc] rounded-xl mb-6 overflow-hidden flex items-center justify-center">
+<img alt="Timing Belt" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATJY-spvKCPPbudfVEMArvrRtF8LLF000jKjLRiRN2aufQ7xrsqmNCBBzaJp1VddGELJ-LCKsQSo6cGa5G1n_NQOAs8AdVW_5fVyak3A3FI5igVWZAK3x4u4EEfilNiLjJlGtFdZYyHcFQx_oTZntUzAp6p6arys5rfUTLnfIXnjR66mQnSODOJlb0gheH9q3I996OJ9mKG_3v0e5Y_SSf_dR-grTQxdUfFt2zI9pI6EsOOD3sEtj-Aa_aMkVOfJ6Oo6g_GjvoqU8"/>
+</div>
+<div class="space-y-1 mb-6">
+<span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Transmisión</span>
+<h4 class="font-headline font-bold text-[#16234d] leading-tight h-10 overflow-hidden">Correa Sincrónica 2GT 9mm x 6m</h4>
+<div class="flex items-center gap-1 mt-2">
+<span class="text-lg font-bold text-[#16234d]">$ 150.000</span>
+<span class="text-[10px] text-slate-400">IVA incluido</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<button class="w-full py-3 bg-[#16234d] text-white rounded-lg font-headline font-bold text-xs uppercase tracking-widest hover:bg-[#4dbdcc] hover:text-[#16234d] transition-all">Añadir al carrito</button>
+<button class="flex items-center justify-center gap-2 text-slate-400 hover:text-red-500 text-xs font-bold transition-colors">
+<span class="material-symbols-outlined text-sm">favorite</span> Me gusta
+                            </button>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="group bg-white rounded-2xl border border-slate-100 p-4 hover:shadow-xl transition-all duration-300">
+<div class="aspect-square bg-[#f8fafc] rounded-xl mb-6 overflow-hidden flex items-center justify-center">
+<img alt="Control Board" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvIAwM6QBD5ufdlfEBNwmoYA9hx1y6VuL_oPqUFSQQvF11I4x_YfuBPt4GaFm9cMukqD491gOj7TPQHjUWt5ygBj4MJJpCVV0wzWl--OHDqyDyR1COzzxY_yzHqjsZxdLrLr_2jXcf-Vwqu1M6PEqfk_mDxX4GnYyNuVBXDBTXU8Wd5x_RuesPDdcKe4zmEo40vBDdawEEQYfmkLjOs2RvSMF7r71AXg1gx6FjpMOH0mC-N61OqC6STmjIMRaHIuL8ZRmXGg4FMl4"/>
+</div>
+<div class="space-y-1 mb-6">
+<span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Electrónica</span>
+<h4 class="font-headline font-bold text-[#16234d] leading-tight h-10 overflow-hidden">32-Bit Control Board Kit Industrial</h4>
+<div class="flex items-center gap-1 mt-2">
+<span class="text-lg font-bold text-[#16234d]">$ 145.000</span>
+<span class="text-[10px] text-slate-400">IVA incluido</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<button class="w-full py-3 bg-[#16234d] text-white rounded-lg font-headline font-bold text-xs uppercase tracking-widest hover:bg-[#4dbdcc] hover:text-[#16234d] transition-all">Añadir al carrito</button>
+<button class="flex items-center justify-center gap-2 text-slate-400 hover:text-red-500 text-xs font-bold transition-colors">
+<span class="material-symbols-outlined text-sm">favorite</span> Me gusta
+                            </button>
+</div>
+</div>
+</div>
+<!-- Pagination/Load More -->
+<div class="flex justify-center mb-24">
+<button class="px-12 py-4 border-2 border-[#16234d] text-[#16234d] rounded-xl font-headline font-bold hover:bg-[#16234d] hover:text-white transition-all shadow-md active:scale-95">
+                        Ir a la tienda completa
+                    </button>
+</div>
+<!-- Trust Element Banner -->
+<div class="bg-slate-50 border border-slate-200 rounded-3xl p-8 flex flex-col md:flex-row items-center gap-6 max-w-4xl mx-auto shadow-sm">
+<div class="w-16 h-16 rounded-full bg-[#4dbdcc]/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[#4dbdcc] text-4xl">verified_user</span>
+</div>
+<div>
+<h4 class="text-xl font-headline font-bold text-[#16234d] mb-1">Compra garantizada</h4>
+<p class="text-slate-500 leading-relaxed text-sm">
+                            Paga de manera segura con nuestra pasarela de pago certificada. Múltiples medios de pago disponibles incluyendo contra entrega en Bogotá y Medellín.
+                        </p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Section: Proyectos Realizados -->
+<section class="bg-[#f8fafc] py-24">
+<div class="max-w-7xl mx-auto px-8">
+<!-- Section Header -->
+<div class="text-center mb-16">
+<div class="mb-4 inline-block px-4 py-1.5 bg-[#4dbdcc]/10 text-[#006973] rounded-full text-xs font-bold uppercase tracking-widest font-headline">
+Portafolio
+</div>
+<h2 class="text-4xl md:text-5xl font-headline font-bold text-[#16234d] mb-6">Proyectos Realizados</h2>
+<p class="text-slate-600 text-lg max-w-2xl mx-auto">
+Descubre algunos de los proyectos que hemos desarrollado para nuestros clientes. Desde prototipos funcionales hasta piezas de producción industrial.
+</p>
+</div>
+
+<!-- Projects Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+<!-- Project Card 1 -->
+<div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100">
+<div class="aspect-[4/3] overflow-hidden relative">
+<img alt="Prototipo industrial" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2HxACAEofBmkqBzuetu5K7TyokwRVKGSCtxkIhXZNvzMEhqtJRXB3vNpdTnXR9y-UNooCZ3VpS1LnhoMwoY7pk6YtGByctaianAtsBwndPt64skWpIvjVBKwUCh5zcD2ilPnx0XkrZu3cf6n2TZ3N6ZsleYHJ0hOOtgEVyvQ7jv6FTS6UIfFmr61ukT3h8wlTIJbG0PtfLkvXURWNL4pzLI-stc1rfwPiql4DNjrhqoNcB5To8Et3PD_Nt-jqBv4d3Kns-FjA4ek"/>
+<div class="absolute top-4 left-4">
+<span class="px-3 py-1 bg-[#4dbdcc] text-white text-xs font-bold rounded-full">Industrial</span>
+</div>
+</div>
+<div class="p-6">
+<h3 class="font-headline font-bold text-xl text-[#16234d] mb-2">Sistema de Engranajes Personalizados</h3>
+<p class="text-slate-500 text-sm mb-4 leading-relaxed">Desarrollo de un sistema completo de engranajes para maquinaria industrial con tolerancias de alta precisión.</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 text-xs text-slate-400">
+<span class="material-symbols-outlined text-sm">precision_manufacturing</span>
+<span>Nylon PA12</span>
+</div>
+<span class="text-[#4dbdcc] font-bold text-sm flex items-center gap-1 cursor-pointer hover:underline">
+Ver detalles <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</span>
+</div>
+</div>
+</div>
+
+<!-- Project Card 2 -->
+<div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100">
+<div class="aspect-[4/3] overflow-hidden relative">
+<img alt="Prototipo médico" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCv6qUeKRAWyUPKx37FHVJ8tCHq_w8lh-X_ZEjND-ZxMxbK4DA692DQNBJabIrH_6kJBIT1Img9N_uy81IIz5jCsHWTFxIAaYgHpK4YUmJDzSA2RbWb1NSs4vkeX36Zjo3Sv76vPggHibq_ymXQxnhp3BzYN04wHDUewiNjc5rc1b47_yuD5AbrNZeaDV7LuN7MbZ4EOuzdfLtiwiUJC50wU_C3W4ZLrXZvK5vqSfevotO9Nk_wWX31bXseCGX1vrODwakWaa7Xl9I"/>
+<div class="absolute top-4 left-4">
+<span class="px-3 py-1 bg-[#16234d] text-white text-xs font-bold rounded-full">Prototipado</span>
+</div>
+</div>
+<div class="p-6">
+<h3 class="font-headline font-bold text-xl text-[#16234d] mb-2">Prototipo de Carcasa Electrónica</h3>
+<p class="text-slate-500 text-sm mb-4 leading-relaxed">Diseño y fabricación de carcasa protectora para dispositivo IoT con acabado profesional.</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 text-xs text-slate-400">
+<span class="material-symbols-outlined text-sm">precision_manufacturing</span>
+<span>PLA Industrial</span>
+</div>
+<span class="text-[#4dbdcc] font-bold text-sm flex items-center gap-1 cursor-pointer hover:underline">
+Ver detalles <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</span>
+</div>
+</div>
+</div>
+
+<!-- Project Card 3 -->
+<div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100">
+<div class="aspect-[4/3] overflow-hidden relative">
+<img alt="Pieza automotriz" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnrn9qvlTW8MyN6vi8vbNg3rj4Q4k7sOZKCGNQ0Y0B-DN-r0IpRGbb9bjrvYt6Mjnwpc0CA-S8YatrLMu6cwFcsPdLva8k_oO_I81XvTSk7wNwmmjxLYP68yQyvKdivwMQyuYRz7Ewb_l4h4mjAouQjVvsyaFSeKwwVrXKUnSUZzlKH3cthgaKOgltReFrlMmIreXnvuv4-Z1XnpHCTYAVQRFMb-j-N5CaUHwekTm_e498rQJiwaupUsuwt9lDNa7TvDETHw3efd0"/>
+<div class="absolute top-4 left-4">
+<span class="px-3 py-1 bg-tertiary text-white text-xs font-bold rounded-full">Automotriz</span>
+</div>
+</div>
+<div class="p-6">
+<h3 class="font-headline font-bold text-xl text-[#16234d] mb-2">Repuestos Automotrices</h3>
+<p class="text-slate-500 text-sm mb-4 leading-relaxed">Fabricación de piezas de repuesto descontinuadas para vehículos clásicos y de colección.</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 text-xs text-slate-400">
+<span class="material-symbols-outlined text-sm">precision_manufacturing</span>
+<span>PETG Reforzado</span>
+</div>
+<span class="text-[#4dbdcc] font-bold text-sm flex items-center gap-1 cursor-pointer hover:underline">
+Ver detalles <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</span>
+</div>
+</div>
+</div>
+
+<!-- Project Card 4 -->
+<div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100">
+<div class="aspect-[4/3] overflow-hidden relative">
+<img alt="Modelo arquitectónico" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATJY-spvKCPPbudfVEMArvrRtF8LLF000jKjLRiRN2aufQ7xrsqmNCBBzaJp1VddGELJ-LCKsQSo6cGa5G1n_NQOAs8AdVW_5fVyak3A3FI5igVWZAK3x4u4EEfilNiLjJlGtFdZYyHcFQx_oTZntUzAp6p6arys5rfUTLnfIXnjR66mQnSODOJlb0gheH9q3I996OJ9mKG_3v0e5Y_SSf_dR-grTQxdUfFt2zI9pI6EsOOD3sEtj-Aa_aMkVOfJ6Oo6g_GjvoqU8"/>
+<div class="absolute top-4 left-4">
+<span class="px-3 py-1 bg-[#006973] text-white text-xs font-bold rounded-full">Arquitectura</span>
+</div>
+</div>
+<div class="p-6">
+<h3 class="font-headline font-bold text-xl text-[#16234d] mb-2">Maqueta Arquitectónica</h3>
+<p class="text-slate-500 text-sm mb-4 leading-relaxed">Modelo a escala de proyecto residencial con detalles de alta fidelidad para presentación a inversionistas.</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 text-xs text-slate-400">
+<span class="material-symbols-outlined text-sm">precision_manufacturing</span>
+<span>Resina UV</span>
+</div>
+<span class="text-[#4dbdcc] font-bold text-sm flex items-center gap-1 cursor-pointer hover:underline">
+Ver detalles <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</span>
+</div>
+</div>
+</div>
+
+<!-- Project Card 5 -->
+<div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100">
+<div class="aspect-[4/3] overflow-hidden relative">
+<img alt="Herramientas personalizadas" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvIAwM6QBD5ufdlfEBNwmoYA9hx1y6VuL_oPqUFSQQvF11I4x_YfuBPt4GaFm9cMukqD491gOj7TPQHjUWt5ygBj4MJJpCVV0wzWl--OHDqyDyR1COzzxY_yzHqjsZxdLrLr_2jXcf-Vwqu1M6PEqfk_mDxX4GnYyNuVBXDBTXU8Wd5x_RuesPDdcKe4zmEo40vBDdawEEQYfmkLjOs2RvSMF7r71AXg1gx6FjpMOH0mC-N61OqC6STmjIMRaHIuL8ZRmXGg4FMl4"/>
+<div class="absolute top-4 left-4">
+<span class="px-3 py-1 bg-[#4dbdcc] text-white text-xs font-bold rounded-full">Herramientas</span>
+</div>
+</div>
+<div class="p-6">
+<h3 class="font-headline font-bold text-xl text-[#16234d] mb-2">Jigs y Fixtures de Producción</h3>
+<p class="text-slate-500 text-sm mb-4 leading-relaxed">Herramientas de posicionamiento personalizadas para línea de ensamblaje electrónico.</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 text-xs text-slate-400">
+<span class="material-symbols-outlined text-sm">precision_manufacturing</span>
+<span>ABS Industrial</span>
+</div>
+<span class="text-[#4dbdcc] font-bold text-sm flex items-center gap-1 cursor-pointer hover:underline">
+Ver detalles <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</span>
+</div>
+</div>
+</div>
+
+<!-- Project Card 6 -->
+<div class="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100">
+<div class="aspect-[4/3] overflow-hidden relative bg-gradient-to-br from-[#16234d] to-[#4dbdcc] flex items-center justify-center">
+<div class="text-center text-white p-8">
+<span class="material-symbols-outlined text-6xl mb-4">add_circle</span>
+<h3 class="font-headline font-bold text-xl mb-2">Tu Proyecto Aquí</h3>
+<p class="text-white/80 text-sm">Cuéntanos tu idea y la hacemos realidad</p>
+</div>
+</div>
+<div class="p-6 bg-[#16234d]">
+<button class="w-full py-3 bg-[#4dbdcc] text-[#16234d] rounded-lg font-headline font-bold text-sm hover:bg-cyan-400 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">rocket_launch</span>
+Iniciar Proyecto
+</button>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-slate-800 bg-[#16234d] text-white">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 py-16 gap-8 w-full max-w-screen-2xl mx-auto">
+<div class="flex flex-col gap-4">
+<div class="text-3xl font-bold font-headline text-[#4dbdcc]">Precision3D</div>
+<div class="text-xs uppercase tracking-widest text-slate-400">
+                    © 2024 Precision3D Industrial. All rights reserved.
+                </div>
+</div>
+<div class="flex flex-wrap justify-center gap-10">
+<div class="flex flex-col gap-3">
+<span class="font-headline font-bold text-sm text-[#4dbdcc]">Explora</span>
+<a class="text-slate-400 hover:text-white transition-colors text-sm" href="#">Tienda</a>
+<a class="text-slate-400 hover:text-white transition-colors text-sm" href="#">¿Cómo funciona?</a>
+<a class="text-slate-400 hover:text-white transition-colors text-sm" href="#">Cotiza tu proyecto</a>
+</div>
+<div class="flex flex-col gap-3">
+<span class="font-headline font-bold text-sm text-[#4dbdcc]">Soporte</span>
+<a class="text-slate-400 hover:text-white transition-colors text-sm" href="#">Documentación Técnica</a>
+<a class="text-slate-400 hover:text-white transition-colors text-sm" href="#">Hojas de Seguridad</a>
+<a class="text-slate-400 hover:text-white transition-colors text-sm" href="#">Centro de Ayuda</a>
+</div>
+</div>
+<div class="flex flex-col gap-4 items-center md:items-end">
+<div class="flex gap-4">
+<span class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-[#4dbdcc] hover:text-[#16234d] transition-all cursor-pointer">
+<span class="material-symbols-outlined text-xl">terminal</span>
+</span>
+<span class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-slate-400 hover:bg-[#4dbdcc] hover:text-[#16234d] transition-all cursor-pointer">
+<span class="material-symbols-outlined text-xl">lan</span>
+</span>
+</div>
+<div class="text-slate-400 text-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">call</span> (57) 305 7956352
+                </div>
+</div>
+</div>
+</footer>
+</body></html>
