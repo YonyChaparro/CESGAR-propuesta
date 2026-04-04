@@ -15,7 +15,7 @@ html {
 }
 
 body {
-  font-family: var(--font-body, 'Inter', sans-serif);
+  font-family: var(--font-body, 'Noto Sans', sans-serif);
   line-height: 1.6;
   color: var(--on-surface, #0a1842);
   background-color: var(--surface, #faf8ff);
@@ -23,7 +23,7 @@ body {
 
 /* Tipografía */
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-headline, 'Space Grotesk', sans-serif);
+  font-family: var(--font-headline, 'Noto Sans', sans-serif);
   font-weight: 700;
   line-height: 1.2;
   margin-bottom: 0.5em;

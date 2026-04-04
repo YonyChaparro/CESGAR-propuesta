@@ -4,7 +4,9 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script id="tailwind-config">
         tailwind.config = {
@@ -61,9 +63,9 @@
                 "on-surface-variant": "#3d494b"
               },
               fontFamily: {
-                "headline": ["Space Grotesk"],
-                "body": ["Inter"],
-                "label": ["Inter"]
+                "headline": ['"Noto Sans"', 'sans-serif'],
+                "body": ['"Noto Sans"', 'sans-serif'],
+                "label": ['"Noto Sans"', 'sans-serif']
               },
               borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
             },
@@ -103,7 +105,7 @@
 </nav>
 <!-- Main Content -->
 <main class="pt-16 min-h-screen">
-<!-- Section 1: Hero Carousel -- KEPT UNCHANGED -->
+<!-- Section 1: Hero Carousel -->
 <style>
     #cesgar-carousel {
         position: relative;
@@ -117,19 +119,23 @@
         padding: 0 !important;
         max-width: none !important;
         box-sizing: border-box;
+        font-family: 'Noto Sans', sans-serif;
     }
     #cesgar-carousel * { box-sizing: border-box; }
     #cesgar-carousel .cesgar-inner {
         display: flex;
         width: 100%;
         height: 100%;
-        transition: transform 0.4s ease-in-out;
+        transition: transform 0.7s cubic-bezier(0.25, 1, 0.2, 1);
     }
     #cesgar-carousel .cesgar-slide {
         width: 100%;
         height: 100%;
         flex-shrink: 0;
         position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
     }
     #cesgar-carousel .cesgar-slide-img {
         width: 100%;
@@ -142,6 +148,7 @@
         bottom: 0;
         user-select: none;
         -webkit-user-drag: none;
+        z-index: 1;
     }
     #cesgar-carousel .cesgar-overlay {
         position: absolute;
@@ -149,26 +156,80 @@
         left: 0;
         right: 0;
         bottom: 0;
-        background-color: rgba(0, 0, 0, 0.6);
+        background: linear-gradient(to right, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0) 100%);
+        z-index: 2;
     }
     #cesgar-carousel .cesgar-content {
         position: relative;
         z-index: 10;
         width: 100%;
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: center;
-        text-align: left;
-        padding: 0;
+        max-width: 80rem;
+        padding: 0 2rem;
+        margin: 0 auto;
     }
-    #cesgar-carousel .cesgar-content-inner { max-width: 56rem; margin-right: auto; }
-    #cesgar-carousel .cesgar-title { font-size: 3rem; font-weight: 800; margin-bottom: 1.5rem; color: #ffffff !important; text-shadow: 0 4px 6px rgba(0, 0, 0, 0.5); animation: cesgarFadeInUp 0.8s ease-out forwards; line-height: 1.1; }
-    #cesgar-carousel .cesgar-desc { font-size: 1.125rem; color: #ffffff !important; margin-bottom: 2.5rem; line-height: 1.75; animation: cesgarFadeInUp 0.8s ease-out forwards; animation-delay: 0.2s; opacity: 0; animation-fill-mode: forwards; }
-    #cesgar-carousel .cesgar-buttons { display: flex; flex-direction: column; gap: 1.5rem; animation: cesgarFadeInUp 0.8s ease-out forwards; animation-delay: 0.4s; opacity: 0; animation-fill-mode: forwards; }
-    #cesgar-carousel .cesgar-btn-primary { display: inline-block; padding: 1rem 2.5rem; font-weight: 700; color: #ffffff !important; border-radius: 9999px; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 0.05em; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); text-decoration: none !important; text-align: center; border: none; cursor: pointer; }
-    #cesgar-carousel .cesgar-btn-primary:hover { transform: scale(1.05); color: #ffffff !important; }
+    #cesgar-carousel .cesgar-content-inner {
+        max-width: 42rem;
+    }
+    #cesgar-carousel .cesgar-title {
+        font-family: 'Noto Sans', sans-serif;
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin-bottom: 1.25rem;
+        color: #ffffff;
+        text-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        line-height: 1.1;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    #cesgar-carousel .cesgar-desc {
+        font-family: 'Noto Sans', sans-serif;
+        font-size: 1.25rem;
+        color: #e2e8f0;
+        margin-bottom: 2.5rem;
+        line-height: 1.6;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        transition-delay: 0.1s;
+    }
+    #cesgar-carousel .cesgar-buttons {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 1.25rem;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        transition-delay: 0.2s;
+    }
+    #cesgar-carousel .cesgar-slide.active-slide .cesgar-title,
+    #cesgar-carousel .cesgar-slide.active-slide .cesgar-desc,
+    #cesgar-carousel .cesgar-slide.active-slide .cesgar-buttons {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    #cesgar-carousel .cesgar-btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem 2.5rem;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        color: #ffffff;
+        border-radius: 9999px;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        padding-top: 1.05rem; /* Optical alignment */
+    }
+    #cesgar-carousel .cesgar-btn-primary:active { transform: scale(0.98); }
+    #cesgar-carousel .cesgar-btn-primary:hover { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4); transform: translateY(-2px); }
     #cesgar-carousel .cesgar-btn-blue { background-color: #2563eb; }
     #cesgar-carousel .cesgar-btn-blue:hover { background-color: #1d4ed8; }
     #cesgar-carousel .cesgar-btn-purple { background-color: #9333ea; }
@@ -177,27 +238,90 @@
     #cesgar-carousel .cesgar-btn-teal:hover { background-color: #0f766e; }
     #cesgar-carousel .cesgar-btn-orange { background-color: #ea580c; }
     #cesgar-carousel .cesgar-btn-orange:hover { background-color: #c2410c; }
-    #cesgar-carousel .cesgar-btn-outline { display: inline-block; padding: 1rem 2.5rem; font-weight: 700; color: #ffffff !important; background-color: transparent; border: 2px solid #ffffff; border-radius: 9999px; transition: all 0.3s ease; text-transform: uppercase; letter-spacing: 0.05em; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); text-decoration: none !important; text-align: center; cursor: pointer; }
-    #cesgar-carousel .cesgar-btn-outline:hover { background-color: rgba(255, 255, 255, 0.2); transform: scale(1.05); color: #ffffff !important; }
-    #cesgar-carousel .cesgar-nav-btn { position: absolute; top: 50%; transform: translateY(-50%); background-color: rgba(255, 255, 255, 0.2); color: #ffffff; padding: 0.75rem; border-radius: 9999px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: all 0.3s ease; opacity: 0; border: none; cursor: pointer; z-index: 20; }
+    #cesgar-carousel .cesgar-btn-outline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem 2.5rem;
+        font-family: 'Space Grotesk', sans-serif;
+        font-weight: 700;
+        font-size: 1rem;
+        color: #ffffff;
+        background-color: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(4px);
+        border: 2px solid #ffffff;
+        border-radius: 9999px;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        text-decoration: none;
+        cursor: pointer;
+        padding-top: 1.05rem; /* Optical alignment */
+    }
+    #cesgar-carousel .cesgar-btn-outline:active { transform: scale(0.98); }
+    #cesgar-carousel .cesgar-btn-outline:hover { background-color: rgba(255, 255, 255, 0.3); transform: translateY(-2px); }
+    #cesgar-carousel .cesgar-nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #ffffff;
+        padding: 1rem;
+        border-radius: 9999px;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        transition: all 0.3s ease;
+        opacity: 0;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        cursor: pointer;
+        z-index: 20;
+    }
     #cesgar-carousel:hover .cesgar-nav-btn { opacity: 1; }
-    #cesgar-carousel .cesgar-nav-btn:hover { background-color: rgba(255, 255, 255, 0.4); }
-    #cesgar-carousel .cesgar-nav-prev { left: 1rem; transform: translateY(-50%) translateX(1rem); }
-    #cesgar-carousel:hover .cesgar-nav-prev { transform: translateY(-50%) translateX(0); }
-    #cesgar-carousel .cesgar-nav-next { right: 1rem; transform: translateY(-50%) translateX(-1rem); }
-    #cesgar-carousel:hover .cesgar-nav-next { transform: translateY(-50%) translateX(0); }
+    #cesgar-carousel .cesgar-nav-btn:hover { background-color: rgba(255, 255, 255, 0.3); transform: translateY(-50%) scale(1.05); }
+    #cesgar-carousel .cesgar-nav-btn:active { transform: translateY(-50%) scale(0.95); }
+    #cesgar-carousel .cesgar-nav-prev { left: 2rem; }
+    #cesgar-carousel .cesgar-nav-next { right: 2rem; }
     #cesgar-carousel .cesgar-nav-btn svg { width: 1.5rem; height: 1.5rem; display: block; }
-    #cesgar-carousel .cesgar-indicators { position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%); display: flex; gap: 0.75rem; z-index: 20; padding: 0.5rem; background-color: rgba(0, 0, 0, 0.2); border-radius: 9999px; backdrop-filter: blur(4px); }
-    #cesgar-carousel .cesgar-indicator { width: 0.75rem; height: 0.75rem; border-radius: 9999px; background-color: rgba(255, 255, 255, 0.5); border: none; cursor: pointer; transition: all 0.3s ease; padding: 0; }
-    #cesgar-carousel .cesgar-indicator:hover { background-color: #ffffff; }
-    #cesgar-carousel .cesgar-indicator.active { background-color: #ffffff; transform: scale(1.1); }
-    @keyframes cesgarFadeInUp { 0% { opacity: 0; transform: translateY(20px); } 100% { opacity: 1; transform: translateY(0); } }
-    @media (max-width: 768px) { #cesgar-carousel .cesgar-title { font-size: 2rem; } #cesgar-carousel .cesgar-desc { font-size: 1rem; } #cesgar-carousel .cesgar-content-inner { margin: 0 auto; } }
+    #cesgar-carousel .cesgar-indicators {
+        position: absolute;
+        bottom: 2.5rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 0.75rem;
+        z-index: 20;
+        padding: 0.5rem 0.75rem;
+        background-color: rgba(0, 0, 0, 0.3);
+        border-radius: 9999px;
+        backdrop-filter: blur(8px);
+    }
+    #cesgar-carousel .cesgar-indicator {
+        width: 0.75rem;
+        height: 0.75rem;
+        border-radius: 9999px;
+        background-color: rgba(255, 255, 255, 0.4);
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        padding: 0;
+    }
+    #cesgar-carousel .cesgar-indicator:hover { background-color: rgba(255, 255, 255, 0.8); }
+    #cesgar-carousel .cesgar-indicator.active { background-color: #ffffff; transform: scale(1.2); width: 2rem; }
+    @media (max-width: 768px) {
+        #cesgar-carousel .cesgar-overlay { background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0.2) 100%); }
+        #cesgar-carousel .cesgar-content { align-items: flex-end; padding-bottom: 7rem; padding-left: 1.5rem; padding-right: 1.5rem; }
+        #cesgar-carousel .cesgar-title { font-size: 2.25rem; margin-bottom: 1rem; }
+        #cesgar-carousel .cesgar-desc { font-size: 1rem; margin-bottom: 1.5rem; }
+        #cesgar-carousel .cesgar-buttons { flex-direction: column; width: 100%; gap: 1rem; }
+        #cesgar-carousel .cesgar-btn-primary, #cesgar-carousel .cesgar-btn-outline { width: 100%; }
+        #cesgar-carousel .cesgar-nav-btn { display: none; }
+        #cesgar-carousel .cesgar-indicators { bottom: 2rem; }
+    }
 </style>
 
 <div id="cesgar-carousel">
     <div class="cesgar-inner">
-        <div class="cesgar-slide">
+        <div class="cesgar-slide active-slide">
             <img src="https://www.allprintheads.com/cdn/shop/articles/3D_PRINTING_f99f1122-8730-4f8f-b257-d804a9e270ad.jpg?v=1756124588" alt="Impresión 3D" class="cesgar-slide-img">
             <div class="cesgar-overlay"></div>
             <div class="cesgar-content">
@@ -290,8 +414,19 @@
         const totalSlides = slides.length;
         let currentIndex = 0;
         let autoPlayInterval;
+        let isAnimating = false;
+        
         function updateCarousel() {
             carouselInner.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
+            
+            Array.from(slides).forEach((slide, index) => {
+                if (index === currentIndex) {
+                    slide.classList.add('active-slide');
+                } else {
+                    slide.classList.remove('active-slide');
+                }
+            });
+
             indicators.forEach(function(indicator, index) {
                 if (index === currentIndex) {
                     indicator.classList.add('active');
@@ -299,35 +434,57 @@
                     indicator.classList.remove('active');
                 }
             });
+            
+            isAnimating = true;
+            setTimeout(() => {
+                isAnimating = false;
+            }, 700); // match transition duration
         }
+        
         function nextSlide() {
+            if (isAnimating) return;
             currentIndex = (currentIndex + 1) % totalSlides;
             updateCarousel();
         }
+        
         function prevSlide() {
+            if (isAnimating) return;
             currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
             updateCarousel();
         }
+        
         if (nextBtn) nextBtn.addEventListener('click', function() { nextSlide(); resetAutoPlay(); });
         if (prevBtn) prevBtn.addEventListener('click', function() { prevSlide(); resetAutoPlay(); });
+        
         indicators.forEach(function(indicator) {
             indicator.addEventListener('click', function(e) {
-                currentIndex = parseInt(e.target.getAttribute('data-index'));
+                if (isAnimating) return;
+                const nextIndex = parseInt(e.target.getAttribute('data-index'));
+                if (nextIndex === currentIndex) return;
+                currentIndex = nextIndex;
                 updateCarousel();
                 resetAutoPlay();
             });
         });
+        
         function startAutoPlay() {
-            autoPlayInterval = setInterval(nextSlide, 2500);
+            autoPlayInterval = setInterval(nextSlide, 5000); // 5 seconds per slide is optimal for reading
         }
+        
         function resetAutoPlay() {
             clearInterval(autoPlayInterval);
             startAutoPlay();
         }
-        updateCarousel();
+        
+        updateCarousel(); // ensure correct initial state
         startAutoPlay();
-        container.addEventListener('mouseenter', function() { clearInterval(autoPlayInterval); });
-        container.addEventListener('mouseleave', startAutoPlay);
+        
+        let isHovered = false;
+        container.addEventListener('mouseenter', function() { isHovered = true; clearInterval(autoPlayInterval); });
+        container.addEventListener('mouseleave', function() { isHovered = false; startAutoPlay(); });
+        
+        container.addEventListener('touchstart', function() { clearInterval(autoPlayInterval); }, {passive: true});
+        container.addEventListener('touchend', function() { if(!isHovered) startAutoPlay(); }, {passive: true});
     })();
 </script>
 
@@ -520,10 +677,7 @@ Insumos industriales y electrónicos especializados. Repuestos de alta precisió
 </div>
 <!-- Search & Filters -->
 <div class="bg-[#f8fafc] p-2 rounded-2xl flex flex-col md:flex-row gap-2 mb-16 border border-slate-100">
-<div class="flex-grow relative">
-<input class="w-full px-6 py-4 rounded-xl border-none bg-white text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-[#4dbdcc]/20 shadow-sm" placeholder="¿Qué producto deseas?" type="text"/>
-<span class="material-symbols-outlined absolute right-6 top-1/2 -translate-y-1/2 text-slate-400">search</span>
-</div>
+<div data-island="SearchBar" class="flex-grow relative"></div>
 <div class="flex gap-2">
 <button class="px-8 py-4 bg-[#4dbdcc] text-[#16234d] rounded-xl font-headline font-bold flex items-center gap-3 hover:bg-cyan-400 transition-colors">
 Categorías
@@ -1092,4 +1246,5 @@ Iniciar Proyecto
 })();
 </script>
 
+<script type="module" src="/js/islands/island-mounter.jsx"></script>
 </body></html>

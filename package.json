@@ -4,10 +4,9 @@
   "description": "Plataforma web modularizada de Precision3D con carrusel, cotizador y tienda",
   "type": "module",
   "scripts": {
-    "dev": "echo 'Open index.html in your browser'",
-    "build": "npm run lint",
-    "lint": "echo 'No linter configured'",
-    "serve": "python3 -m http.server 8000"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
   "keywords": [
     "3d-printing",
@@ -18,7 +17,12 @@
   "author": "CESGAR",
   "license": "MIT",
   "dependencies": {
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
     "three": "^0.132.2"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.0.1",
+    "vite": "^8.0.3"
+  }
 }
