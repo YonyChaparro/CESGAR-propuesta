@@ -1,0 +1,136 @@
+/* RESET Y NORMALIZACIÓN DE ESTILOS */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body, 'Inter', sans-serif);
+  line-height: 1.6;
+  color: var(--on-surface, #0a1842);
+  background-color: var(--surface, #faf8ff);
+}
+
+/* Tipografía */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-headline, 'Space Grotesk', sans-serif);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.5em;
+}
+
+p {
+  margin-bottom: 1em;
+}
+
+/* Listas */
+ul, ol {
+  list-style: none;
+}
+
+/* Enlaces */
+a {
+  color: var(--primary, #4dbdcc);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--primary-dark, #006973);
+}
+
+/* Botones */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+  background: none;
+}
+
+/* Inputs */
+input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  border: none;
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+/* Imágenes */
+img, picture, figure {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Tablas (si se usan) */
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+/* Accesibilidad */
+:focus {
+  outline: 2px solid var(--primary, #4dbdcc);
+  outline-offset: 2px;
+}
+
+/* Utilidades */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Scroll suave */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selección de texto */
+::selection {
+  background-color: var(--primary, #4dbdcc);
+  color: white;
+}
+
+/* Placeholder */
+::placeholder {
+  color: var(--text-light, #666666);
+}
+
+/* Scrollbar personalizado (webkit) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface-container, #ebedff);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary, #4dbdcc);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-dark, #006973);
+}

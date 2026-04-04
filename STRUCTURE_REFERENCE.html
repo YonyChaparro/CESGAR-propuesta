@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Precision3D - Impresión 3D Industrial</title>
+
+  <!-- CSS de Configuración -->
+  <link rel="stylesheet" href="css/config/variables.css">
+  <link rel="stylesheet" href="css/config/reset.css">
+
+  <!-- CSS de Componentes -->
+  <link rel="stylesheet" href="css/components/carousel.css">
+  <link rel="stylesheet" href="css/components/navbar.css">
+  <link rel="stylesheet" href="css/components/quoter.css">
+  <link rel="stylesheet" href="css/components/product-card.css">
+
+  <!-- CSS de Páginas -->
+  <link rel="stylesheet" href="css/pages/index.css">
+
+  <!-- Tipografías externas -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+
+  <!-- Three.js para visualización 3D -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/loaders/STLLoader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/controls/OrbitControls.js"></script>
+</head>
+<body>
+  <!-- NAVEGACIÓN (reutilizable) -->
+  <!-- Aquí irá el componente navbar.html -->
+
+  <!-- CARRUSEL PRINCIPAL (importado de html/components/carousel.html) -->
+  <div id="carousel-main" class="carousel" data-carousel>
+    <!-- Ver html/components/carousel.html para el contenido -->
+  </div>
+
+  <!-- SECCIÓN COTIZADOR -->
+  <!-- Aquí irá el componente quoter.html -->
+
+  <!-- SECCIÓN TIENDA -->
+  <!-- Aquí irá el componente product-card.html repetido -->
+
+  <!-- SECCIÓN PROYECTOS -->
+  <!-- Aquí irá la galería de proyectos -->
+
+  <!-- FOOTER (reutilizable) -->
+  <!-- Aquí irá el componente footer.html -->
+
+  <!-- SCRIPT PRINCIPAL - Inicializa todos los módulos -->
+  <script type="module" src="js/main.js"></script>
+
+  <!-- NOTAS PARA LA REFACTORIZACIÓN:
+    1. Reemplazar secciones de HTML con includes de html/components/*.html
+    2. Todos los estilos importan desde css/config/variables.css
+    3. Componentes CSS están separados por funcionalidad
+    4. JavaScript modularizado en js/components/ y js/config/
+    5. Usar data-attributes (data-carousel) para inicialización automática
+  -->
+</body>
+</html>

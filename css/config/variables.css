@@ -1,0 +1,65 @@
+/* VARIABLES Y TEMA GLOBAL */
+:root {
+  /* Colores Primarios - Marca */
+  --primary: #4dbdcc;
+  --primary-dark: #006973;
+  --primary-light: #69d6e5;
+
+  /* Colores Secundarios */
+  --secondary: #505c8a;
+  --secondary-container: #becafe;
+
+  /* Colores Neutrales */
+  --surface: #faf8ff;
+  --surface-bright: #ffffff;
+  --surface-dim: #d1d8ff;
+  --surface-container: #ebedff;
+  --surface-container-low: #f3f2ff;
+  --surface-container-high: #dce1ff;
+
+  /* Colores de Texto */
+  --on-surface: #0a1842;
+  --on-surface-variant: #3d494b;
+  --text-light: #666666;
+
+  /* Colores Funcionales */
+  --error: #ba1a1a;
+  --error-container: #ffdad6;
+
+  /* Sombras */
+  --shadow-soft: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
+  --shadow-hover: 0 20px 40px -12px rgba(97, 197, 217, 0.25);
+  --shadow-modal: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+
+  /* Tipografía */
+  --font-headline: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-label: 'Inter', sans-serif;
+
+  /* Espaciado */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+
+  /* Border Radius */
+  --radius-sm: 0.125rem;
+  --radius-md: 0.25rem;
+  --radius-lg: 0.5rem;
+  --radius-full: 0.75rem;
+
+  /* Transiciones */
+  --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --transition-fast: all 0.15s ease;
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface: #16234d;
+    --surface-bright: #1a2b4b;
+    --on-surface: #eff0ff;
+  }
+}

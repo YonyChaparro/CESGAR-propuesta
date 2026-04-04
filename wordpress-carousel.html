@@ -1,0 +1,910 @@
+<!-- 
+    CARRUSEL CESGAR - 100% CSS PURO (Sin Tailwind)
+    Copia y pega este código en un bloque "HTML Personalizado" o "Code Block" en WordPress.
+    Este código está completamente aislado y NO afectará otras partes de tu sitio.
+-->
+
+<style>
+    /* ========================================
+       ESTILOS DEL CARRUSEL - COMPLETAMENTE AISLADOS
+       Todos los estilos usan #cesgar-carousel como prefijo
+       para evitar conflictos con WordPress/WooCommerce
+       ======================================== */
+    
+    /* Animación de entrada */
+    @keyframes cesgarFadeInUp {
+        0% { opacity: 0; transform: translateY(20px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* Contenedor principal */
+    #cesgar-carousel {
+        position: relative;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 100vw;
+        height: 100vh;
+        overflow: hidden;
+        background-color: #111827;
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: none !important;
+        box-sizing: border-box;
+    }
+    
+    #cesgar-carousel * {
+        box-sizing: border-box;
+    }
+    
+    /* Wrapper de slides */
+    #cesgar-carousel .cesgar-inner {
+        display: flex;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.4s ease-in-out;
+    }
+    
+    /* Cada slide */
+    #cesgar-carousel .cesgar-slide {
+        width: 100%;
+        height: 100%;
+        flex-shrink: 0;
+        position: relative;
+    }
+    
+    /* Imagen de fondo */
+    #cesgar-carousel .cesgar-slide-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        user-select: none;
+        -webkit-user-drag: none;
+    }
+    
+    /* Overlay oscuro */
+    #cesgar-carousel .cesgar-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0, 0, 0, 0.6);
+    }
+    
+    /* Contenido del slide */
+    #cesgar-carousel .cesgar-content {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        text-align: left;
+        padding: 0;
+    }
+    
+    #cesgar-carousel .cesgar-content-inner {
+        max-width: 56rem;
+        margin-right: auto;
+    }
+    
+    /* Título */
+    #cesgar-carousel .cesgar-title {
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 1.5rem;
+        color: #ffffff !important;
+        text-shadow: 0 4px 6px rgba(0, 0, 0, 0.5);
+        animation: cesgarFadeInUp 0.8s ease-out forwards;
+        line-height: 1.1;
+    }
+    
+    /* Descripción */
+    #cesgar-carousel .cesgar-desc {
+        font-size: 1.125rem;
+        color: #ffffff !important;
+        margin-bottom: 2.5rem;
+        line-height: 1.75;
+        animation: cesgarFadeInUp 0.8s ease-out forwards;
+        animation-delay: 0.2s;
+        opacity: 0;
+        animation-fill-mode: forwards;
+    }
+    
+    /* Contenedor de botones */
+    #cesgar-carousel .cesgar-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        animation: cesgarFadeInUp 0.8s ease-out forwards;
+        animation-delay: 0.4s;
+        opacity: 0;
+        animation-fill-mode: forwards;
+    }
+    
+    /* Botón primario */
+    #cesgar-carousel .cesgar-btn-primary {
+        display: inline-block;
+        padding: 1rem 2.5rem;
+        font-weight: 700;
+        color: #ffffff !important;
+        border-radius: 9999px;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        text-decoration: none !important;
+        text-align: center;
+        border: none;
+        cursor: pointer;
+    }
+    
+    #cesgar-carousel .cesgar-btn-primary:hover {
+        transform: scale(1.05);
+        color: #ffffff !important;
+    }
+    
+    /* Colores de botones por slide */
+    #cesgar-carousel .cesgar-btn-blue { background-color: #2563eb; }
+    #cesgar-carousel .cesgar-btn-blue:hover { background-color: #1d4ed8; }
+    
+    #cesgar-carousel .cesgar-btn-purple { background-color: #9333ea; }
+    #cesgar-carousel .cesgar-btn-purple:hover { background-color: #7e22ce; }
+    
+    #cesgar-carousel .cesgar-btn-teal { background-color: #0d9488; }
+    #cesgar-carousel .cesgar-btn-teal:hover { background-color: #0f766e; }
+    
+    #cesgar-carousel .cesgar-btn-orange { background-color: #ea580c; }
+    #cesgar-carousel .cesgar-btn-orange:hover { background-color: #c2410c; }
+    
+    /* Botón secundario (outline) */
+    #cesgar-carousel .cesgar-btn-outline {
+        display: inline-block;
+        padding: 1rem 2.5rem;
+        font-weight: 700;
+        color: #ffffff !important;
+        background-color: transparent;
+        border: 2px solid #ffffff;
+        border-radius: 9999px;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        text-decoration: none !important;
+        text-align: center;
+        cursor: pointer;
+    }
+    
+    #cesgar-carousel .cesgar-btn-outline:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+        transform: scale(1.05);
+        color: #ffffff !important;
+    }
+    
+    /* Botones de navegación */
+    #cesgar-carousel .cesgar-nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: rgba(255, 255, 255, 0.2);
+        color: #ffffff;
+        padding: 0.75rem;
+        border-radius: 9999px;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        transition: all 0.3s ease;
+        opacity: 0;
+        border: none;
+        cursor: pointer;
+        z-index: 20;
+    }
+    
+    #cesgar-carousel:hover .cesgar-nav-btn {
+        opacity: 1;
+    }
+    
+    #cesgar-carousel .cesgar-nav-btn:hover {
+        background-color: rgba(255, 255, 255, 0.4);
+    }
+    
+    #cesgar-carousel .cesgar-nav-btn:focus {
+        outline: none;
+    }
+    
+    #cesgar-carousel .cesgar-nav-prev {
+        left: 1rem;
+        transform: translateY(-50%) translateX(1rem);
+    }
+    
+    #cesgar-carousel:hover .cesgar-nav-prev {
+        transform: translateY(-50%) translateX(0);
+    }
+    
+    #cesgar-carousel .cesgar-nav-next {
+        right: 1rem;
+        transform: translateY(-50%) translateX(-1rem);
+    }
+    
+    #cesgar-carousel:hover .cesgar-nav-next {
+        transform: translateY(-50%) translateX(0);
+    }
+    
+    #cesgar-carousel .cesgar-nav-btn svg {
+        width: 1.5rem;
+        height: 1.5rem;
+        display: block;
+    }
+    
+    /* Indicadores */
+    #cesgar-carousel .cesgar-indicators {
+        position: absolute;
+        bottom: 1.5rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 0.75rem;
+        z-index: 20;
+        padding: 0.5rem;
+        background-color: rgba(0, 0, 0, 0.2);
+        border-radius: 9999px;
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+    }
+    
+    #cesgar-carousel .cesgar-indicator {
+        width: 0.75rem;
+        height: 0.75rem;
+        border-radius: 9999px;
+        background-color: rgba(255, 255, 255, 0.5);
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        padding: 0;
+    }
+    
+    #cesgar-carousel .cesgar-indicator:hover {
+        background-color: #ffffff;
+    }
+    
+    #cesgar-carousel .cesgar-indicator.active {
+        background-color: #ffffff;
+        transform: scale(1.1);
+    }
+    
+    /* ========================================
+       RESPONSIVE - Móviles muy pequeños (< 360px)
+       ======================================== */
+    @media (max-width: 359px) {
+        #cesgar-carousel .cesgar-content {
+            padding: 0;
+            align-items: center;
+            text-align: center;
+        }
+        
+        #cesgar-carousel .cesgar-content-inner {
+            margin: 0 auto;
+        }
+        
+        #cesgar-carousel .cesgar-title {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            line-height: 1.2;
+        }
+        
+        #cesgar-carousel .cesgar-desc {
+            font-size: 0.85rem;
+            margin-bottom: 1.25rem;
+            line-height: 1.5;
+        }
+        
+        #cesgar-carousel .cesgar-buttons {
+            gap: 0.75rem;
+            width: 100%;
+            align-items: center;
+        }
+        
+        #cesgar-carousel .cesgar-btn-primary,
+        #cesgar-carousel .cesgar-btn-outline {
+            padding: 0.7rem 1.25rem;
+            font-size: 0.7rem;
+            width: 100%;
+            max-width: 200px;
+        }
+        
+        #cesgar-carousel .cesgar-nav-btn {
+            padding: 0.4rem;
+        }
+        
+        #cesgar-carousel .cesgar-nav-btn svg {
+            width: 1rem;
+            height: 1rem;
+        }
+        
+        #cesgar-carousel .cesgar-nav-prev {
+            left: 0.5rem;
+        }
+        
+        #cesgar-carousel .cesgar-nav-next {
+            right: 0.5rem;
+        }
+        
+        #cesgar-carousel .cesgar-indicators {
+            bottom: 1rem;
+            gap: 0.4rem;
+            padding: 0.35rem;
+        }
+        
+        #cesgar-carousel .cesgar-indicator {
+            width: 0.5rem;
+            height: 0.5rem;
+        }
+    }
+
+    /* ========================================
+       RESPONSIVE - Móviles pequeños (360px - 479px)
+       ======================================== */
+    @media (min-width: 360px) and (max-width: 479px) {
+        #cesgar-carousel .cesgar-content {
+            padding: 0;
+            align-items: center;
+            text-align: center;
+        }
+        
+        #cesgar-carousel .cesgar-content-inner {
+            margin: 0 auto;
+        }
+        
+        #cesgar-carousel .cesgar-title {
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        #cesgar-carousel .cesgar-desc {
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        #cesgar-carousel .cesgar-buttons {
+            gap: 0.85rem;
+            width: 100%;
+            align-items: center;
+        }
+        
+        #cesgar-carousel .cesgar-btn-primary,
+        #cesgar-carousel .cesgar-btn-outline {
+            padding: 0.75rem 1.5rem;
+            font-size: 0.75rem;
+            width: 100%;
+            max-width: 220px;
+        }
+        
+        #cesgar-carousel .cesgar-nav-btn {
+            padding: 0.5rem;
+        }
+        
+        #cesgar-carousel .cesgar-nav-btn svg {
+            width: 1.15rem;
+            height: 1.15rem;
+        }
+        
+        #cesgar-carousel .cesgar-nav-prev {
+            left: 0.5rem;
+        }
+        
+        #cesgar-carousel .cesgar-nav-next {
+            right: 0.5rem;
+        }
+        
+        #cesgar-carousel .cesgar-indicators {
+            bottom: 1rem;
+            gap: 0.5rem;
+        }
+        
+        #cesgar-carousel .cesgar-indicator {
+            width: 0.6rem;
+            height: 0.6rem;
+        }
+    }
+
+    /* ========================================
+       RESPONSIVE - Móviles medianos (480px - 639px)
+       ======================================== */
+    @media (min-width: 480px) and (max-width: 639px) {
+        #cesgar-carousel .cesgar-content {
+            padding: 0;
+            align-items: center;
+            text-align: center;
+        }
+        
+        #cesgar-carousel .cesgar-content-inner {
+            margin: 0 auto;
+        }
+        
+        #cesgar-carousel .cesgar-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        #cesgar-carousel .cesgar-desc {
+            font-size: 1rem;
+            margin-bottom: 1.75rem;
+        }
+        
+        #cesgar-carousel .cesgar-buttons {
+            gap: 1rem;
+            width: 100%;
+            align-items: center;
+        }
+        
+        #cesgar-carousel .cesgar-btn-primary,
+        #cesgar-carousel .cesgar-btn-outline {
+            padding: 0.85rem 1.75rem;
+            font-size: 0.8rem;
+            width: auto;
+            min-width: 180px;
+        }
+        
+        #cesgar-carousel .cesgar-nav-btn {
+            padding: 0.6rem;
+        }
+        
+        #cesgar-carousel .cesgar-nav-btn svg {
+            width: 1.25rem;
+            height: 1.25rem;
+        }
+        
+        #cesgar-carousel .cesgar-indicators {
+            bottom: 1.25rem;
+        }
+        
+        #cesgar-carousel .cesgar-indicator {
+            width: 0.65rem;
+            height: 0.65rem;
+        }
+    }
+
+    /* ========================================
+       RESPONSIVE - Móviles grandes (640px - 767px)
+       ======================================== */
+    @media (min-width: 640px) and (max-width: 767px) {
+        #cesgar-carousel .cesgar-content {
+            padding: 0;
+            align-items: center;
+            text-align: center;
+        }
+        
+        #cesgar-carousel .cesgar-content-inner {
+            margin: 0 auto;
+            max-width: 90%;
+        }
+        
+        #cesgar-carousel .cesgar-title {
+            font-size: 2.5rem;
+            margin-bottom: 1.25rem;
+        }
+        
+        #cesgar-carousel .cesgar-desc {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+        
+        #cesgar-carousel .cesgar-buttons {
+            flex-direction: row;
+            gap: 1rem;
+            justify-content: center;
+        }
+        
+        #cesgar-carousel .cesgar-btn-primary,
+        #cesgar-carousel .cesgar-btn-outline {
+            padding: 0.9rem 2rem;
+            font-size: 0.85rem;
+        }
+        
+        #cesgar-carousel .cesgar-nav-btn {
+            padding: 0.75rem;
+        }
+        
+        #cesgar-carousel .cesgar-nav-btn svg {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+        
+        #cesgar-carousel .cesgar-indicator {
+            width: 0.75rem;
+            height: 0.75rem;
+        }
+    }
+
+    /* ========================================
+       RESPONSIVE - Tablets (768px - 1023px)
+       ======================================== */
+    @media (min-width: 768px) and (max-width: 1023px) {
+        #cesgar-carousel .cesgar-content {
+            padding: 0;
+            align-items: flex-start;
+            text-align: left;
+        }
+        
+        #cesgar-carousel .cesgar-content-inner {
+            margin-right: auto;
+            margin-left: 4rem;
+            max-width: 80%;
+        }
+        
+        #cesgar-carousel .cesgar-title {
+            font-size: 3rem;
+            margin-bottom: 1.25rem;
+        }
+        
+        #cesgar-carousel .cesgar-desc {
+            font-size: 1.15rem;
+            margin-bottom: 2rem;
+        }
+        
+        #cesgar-carousel .cesgar-buttons {
+            flex-direction: row;
+            gap: 1.25rem;
+        }
+        
+        #cesgar-carousel .cesgar-btn-primary,
+        #cesgar-carousel .cesgar-btn-outline {
+            padding: 0.9rem 2rem;
+            font-size: 0.9rem;
+        }
+        
+        #cesgar-carousel .cesgar-nav-prev {
+            left: 1.5rem;
+        }
+        
+        #cesgar-carousel .cesgar-nav-next {
+            right: 1.5rem;
+        }
+        
+        #cesgar-carousel .cesgar-nav-btn {
+            padding: 0.85rem;
+        }
+        
+        #cesgar-carousel .cesgar-nav-btn svg {
+            width: 1.75rem;
+            height: 1.75rem;
+        }
+        
+        #cesgar-carousel .cesgar-indicator {
+            width: 0.85rem;
+            height: 0.85rem;
+        }
+    }
+
+    /* ========================================
+       RESPONSIVE - Desktop pequeño (1024px - 1279px)
+       ======================================== */
+    @media (min-width: 1024px) and (max-width: 1279px) {
+        #cesgar-carousel .cesgar-content {
+            padding: 0;
+        }
+        
+        #cesgar-carousel .cesgar-content-inner {
+            max-width: 70%;
+            margin-left: 6rem;
+        }
+        
+        #cesgar-carousel .cesgar-title {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        #cesgar-carousel .cesgar-desc {
+            font-size: 1.25rem;
+            margin-bottom: 2.25rem;
+        }
+        
+        #cesgar-carousel .cesgar-buttons {
+            flex-direction: row;
+            gap: 1.5rem;
+        }
+        
+        #cesgar-carousel .cesgar-btn-primary,
+        #cesgar-carousel .cesgar-btn-outline {
+            padding: 1rem 2.25rem;
+            font-size: 0.95rem;
+        }
+        
+        #cesgar-carousel .cesgar-nav-prev {
+            left: 2rem;
+        }
+        
+        #cesgar-carousel .cesgar-nav-next {
+            right: 2rem;
+        }
+        
+        #cesgar-carousel .cesgar-nav-btn {
+            padding: 1rem;
+        }
+        
+        #cesgar-carousel .cesgar-nav-btn svg {
+            width: 2rem;
+            height: 2rem;
+        }
+        
+        #cesgar-carousel .cesgar-indicator {
+            width: 1rem;
+            height: 1rem;
+        }
+    }
+
+    /* ========================================
+       RESPONSIVE - Desktop grande (>= 1280px)
+       ======================================== */
+    @media (min-width: 1280px) {
+        #cesgar-carousel .cesgar-content {
+            padding: 0;
+        }
+        
+        #cesgar-carousel .cesgar-content-inner {
+            max-width: 56rem;
+            margin-left: 8rem;
+        }
+        
+        #cesgar-carousel .cesgar-title {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        #cesgar-carousel .cesgar-desc {
+            font-size: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        
+        #cesgar-carousel .cesgar-buttons {
+            flex-direction: row;
+            gap: 1.5rem;
+        }
+        
+        #cesgar-carousel .cesgar-btn-primary,
+        #cesgar-carousel .cesgar-btn-outline {
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+        }
+        
+        #cesgar-carousel .cesgar-nav-prev {
+            left: 2rem;
+        }
+        
+        #cesgar-carousel .cesgar-nav-next {
+            right: 2rem;
+        }
+        
+        #cesgar-carousel .cesgar-nav-btn {
+            padding: 1rem;
+        }
+        
+        #cesgar-carousel .cesgar-nav-btn svg {
+            width: 2rem;
+            height: 2rem;
+        }
+        
+        #cesgar-carousel .cesgar-indicator {
+            width: 1rem;
+            height: 1rem;
+        }
+    }
+
+    /* ========================================
+       RESPONSIVE - Pantallas extra grandes (>= 1536px)
+       ======================================== */
+    @media (min-width: 1536px) {
+        #cesgar-carousel .cesgar-content {
+            padding: 0;
+        }
+        
+        #cesgar-carousel .cesgar-content-inner {
+            max-width: 60rem;
+            margin-left: 10rem;
+        }
+        
+        #cesgar-carousel .cesgar-title {
+            font-size: 5rem;
+        }
+        
+        #cesgar-carousel .cesgar-desc {
+            font-size: 1.65rem;
+        }
+        
+        #cesgar-carousel .cesgar-btn-primary,
+        #cesgar-carousel .cesgar-btn-outline {
+            padding: 1.15rem 3rem;
+            font-size: 1.1rem;
+        }
+        
+        #cesgar-carousel .cesgar-nav-prev {
+            left: 3rem;
+        }
+        
+        #cesgar-carousel .cesgar-nav-next {
+            right: 3rem;
+        }
+        
+        #cesgar-carousel .cesgar-nav-btn svg {
+            width: 2.5rem;
+            height: 2.5rem;
+        }
+    }
+</style>
+
+<!-- Contenedor del Carrusel -->
+<div id="cesgar-carousel">
+    
+    <!-- Wrapper de las diapositivas -->
+    <div class="cesgar-inner">
+        
+        <!-- Slide 1: Impresión 3D -->
+        <div class="cesgar-slide">
+            <img src="https://www.allprintheads.com/cdn/shop/articles/3D_PRINTING_f99f1122-8730-4f8f-b257-d804a9e270ad.jpg?v=1756124588" alt="Impresión 3D" class="cesgar-slide-img">
+            <div class="cesgar-overlay"></div>
+            <div class="cesgar-content">
+                <div class="cesgar-content-inner">
+                    <h2 class="cesgar-title">Impresión 3D</h2>
+                    <p class="cesgar-desc">
+                        Optimiza tu producción con nuestro servicio especializado de impresión 3D bajo demanda. Ofrecemos soluciones para piezas industriales, repuestos, prototipos y tirajes cortos, garantizando resultados eficientes y rentables.
+                    </p>
+                    <div class="cesgar-buttons">
+                        <a href="https://cesgar.com.co/soluciones/#impresion" class="cesgar-btn-primary cesgar-btn-blue">Conocer más</a>
+                        <a href="https://cesgar.com.co/plantillacot/" class="cesgar-btn-outline">Cotiza al instante</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Modelado 3D -->
+        <div class="cesgar-slide">
+            <img src="https://images.unsplash.com/photo-1616344787023-a1829b69beea?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Modelado 3D" class="cesgar-slide-img">
+            <div class="cesgar-overlay"></div>
+            <div class="cesgar-content">
+                <div class="cesgar-content-inner">
+                    <h2 class="cesgar-title">Modelado 3D</h2>
+                    <p class="cesgar-desc">
+                        Nuestro servicio de modelado 3D ofrece la creación de modelos digitales precisos y detallados, optimizados específicamente para la impresión 3D. Transformamos ideas en diseños tridimensionales listos para la producción.
+                    </p>
+                    <div class="cesgar-buttons">
+                        <a href="https://cesgar.com.co/soluciones/#modelado" class="cesgar-btn-primary cesgar-btn-purple">Conocer más</a>
+                        <a href="https://cesgar.com.co/plantillacot/" class="cesgar-btn-outline">Cotiza al instante</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Escaneo 3D -->
+        <div class="cesgar-slide">
+            <img src="https://cesgar.com.co/wp-content/uploads/2024/09/vehiculo-siendo-escaneado-en-3d-con-un-escaner-de-mano-o-laser-mostrando-la-nube-de-puntos-o-malla-generada-en-tiempo-real.png" alt="Escaneo 3D" class="cesgar-slide-img">
+            <div class="cesgar-overlay"></div>
+            <div class="cesgar-content">
+                <div class="cesgar-content-inner">
+                    <h2 class="cesgar-title">Escaneo 3D</h2>
+                    <p class="cesgar-desc">
+                        Capturamos objetos físicos con precisión y los convertimos en modelos digitales. Esto permite realizar ingeniería inversa, replicar piezas o realizar modificaciones con alta fidelidad y eficiencia.
+                    </p>
+                    <div class="cesgar-buttons">
+                        <a href="https://cesgar.com.co/soluciones/#escaner" class="cesgar-btn-primary cesgar-btn-teal">Conocer más</a>
+                        <a href="https://cesgar.com.co/plantillacot/" class="cesgar-btn-outline">Cotiza al instante</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Mantenimiento -->
+        <div class="cesgar-slide">
+            <img src="https://cesgar.com.co/wp-content/uploads/2024/04/ingeniero-control-automatizacion-arreglando-impresora-3d-ender-3.webp" alt="Mantenimiento" class="cesgar-slide-img">
+            <div class="cesgar-overlay"></div>
+            <div class="cesgar-content">
+                <div class="cesgar-content-inner">
+                    <h2 class="cesgar-title">Mantenimiento</h2>
+                    <p class="cesgar-desc">
+                        Servicio técnico especializado para impresoras 3D. Realizamos diagnósticos, reparaciones y mantenimiento preventivo para garantizar el máximo rendimiento y vida útil de tus equipos.
+                    </p>
+                    <div class="cesgar-buttons">
+                        <a href="https://cesgar.com.co/soluciones/#mantenimiento" class="cesgar-btn-primary cesgar-btn-orange">Conocer más</a>
+                        <a href="https://cesgar.com.co/plantillacot/" class="cesgar-btn-outline">Cotiza al instante</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Botón Anterior -->
+    <button class="cesgar-nav-btn cesgar-nav-prev" aria-label="Anterior">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+        </svg>
+    </button>
+
+    <!-- Botón Siguiente -->
+    <button class="cesgar-nav-btn cesgar-nav-next" aria-label="Siguiente">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+        </svg>
+    </button>
+
+    <!-- Indicadores -->
+    <div class="cesgar-indicators">
+        <button class="cesgar-indicator active" data-index="0" aria-label="Slide 1"></button>
+        <button class="cesgar-indicator" data-index="1" aria-label="Slide 2"></button>
+        <button class="cesgar-indicator" data-index="2" aria-label="Slide 3"></button>
+        <button class="cesgar-indicator" data-index="3" aria-label="Slide 4"></button>
+    </div>
+</div>
+
+<!-- Lógica del Carrusel -->
+<script>
+    (function() {
+        // Encapsulamos para evitar conflictos de variables globales en WordPress
+        const container = document.getElementById('cesgar-carousel');
+        if (!container) return;
+
+        const carouselInner = container.querySelector('.cesgar-inner');
+        const prevBtn = container.querySelector('.cesgar-nav-prev');
+        const nextBtn = container.querySelector('.cesgar-nav-next');
+        const indicators = container.querySelectorAll('.cesgar-indicator');
+        const slides = carouselInner.children;
+        const totalSlides = slides.length;
+        let currentIndex = 0;
+        let autoPlayInterval;
+
+        function updateCarousel() {
+            carouselInner.style.transform = 'translateX(-' + (currentIndex * 100) + '%)';
+            indicators.forEach(function(indicator, index) {
+                if (index === currentIndex) {
+                    indicator.classList.add('active');
+                } else {
+                    indicator.classList.remove('active');
+                }
+            });
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % totalSlides;
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+
+        if (nextBtn) nextBtn.addEventListener('click', function() { nextSlide(); resetAutoPlay(); });
+        if (prevBtn) prevBtn.addEventListener('click', function() { prevSlide(); resetAutoPlay(); });
+
+        indicators.forEach(function(indicator) {
+            indicator.addEventListener('click', function(e) {
+                currentIndex = parseInt(e.target.getAttribute('data-index'));
+                updateCarousel();
+                resetAutoPlay();
+            });
+        });
+
+        function startAutoPlay() {
+            autoPlayInterval = setInterval(nextSlide, 2500);
+        }
+
+        function resetAutoPlay() {
+            clearInterval(autoPlayInterval);
+            startAutoPlay();
+        }
+
+        // Iniciar
+        updateCarousel();
+        startAutoPlay();
+
+        container.addEventListener('mouseenter', function() { clearInterval(autoPlayInterval); });
+        container.addEventListener('mouseleave', startAutoPlay);
+    })();
+</script>

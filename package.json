@@ -1,0 +1,24 @@
+{
+  "name": "precision3d-web",
+  "version": "1.0.0",
+  "description": "Plataforma web modularizada de Precision3D con carrusel, cotizador y tienda",
+  "type": "module",
+  "scripts": {
+    "dev": "echo 'Open index.html in your browser'",
+    "build": "npm run lint",
+    "lint": "echo 'No linter configured'",
+    "serve": "python3 -m http.server 8000"
+  },
+  "keywords": [
+    "3d-printing",
+    "quoter",
+    "carousel",
+    "precision3d"
+  ],
+  "author": "CESGAR",
+  "license": "MIT",
+  "dependencies": {
+    "three": "^0.132.2"
+  },
+  "devDependencies": {}
+}
